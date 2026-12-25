@@ -88,10 +88,11 @@ func _make_tree(pos: Vector3, scale_factor: float) -> void:
 	trunk.material_override = bark
 	tree.add_child(trunk)
 	var crown := MeshInstance3D.new()
-	var cone := ConeMesh.new()
-	cone.bottom_radius = 1.15
-	cone.height = 3.8
-	crown.mesh = cone
+	var crown_mesh := CylinderMesh.new()
+	crown_mesh.top_radius = 0.02
+	crown_mesh.bottom_radius = 1.15
+	crown_mesh.height = 3.8
+	crown.mesh = crown_mesh
 	crown.position.y = 3.6
 	var leaves := StandardMaterial3D.new()
 	leaves.albedo_color = Color(0.10, 0.19, 0.15)
